@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#075E54" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Clean WhatsApp Card Studio</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="https://yourdomain.com/icons/icon-192.png" />
+  <meta property="og:image" content="https://yourdomain.com/icons/og-image.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Native Android Top App Bar -->
+    <header class="app-bar">
+      <div class="app-bar-left">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.13-1.33C8.55 21.51 10.22 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#25D366"/>
+          <path d="M16.6 14.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.9-.1.1-.3.2-.5.1-1.3-.6-2.2-1.2-3.1-2.7-.2-.3.2-.3.6-1.1.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1.1 1.7-1.1 2.7 0 1.6 1.2 3.1 1.3 3.3.2.2 2.3 3.6 5.7 4.9 2.1.8 2.9.9 3.9.7.6-.1 1.3-.6 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#FFFFFF"/>
+        </svg>
+        <span class="app-title">WhatsApp Card Studio</span>
+      </div>
+      <div class="app-bar-actions">
+        <button type="button" class="icon-btn" id="openPreviewBtn" aria-label="Facebook Preview">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Mobile Content -->
+    <main class="app-content">
+      <!-- Full-Bleed 1200x630 Card Image Builder -->
+      <section class="edge-section-bleed">
+        <div class="canvas-stage" id="canvasTapZone">
+          <canvas id="cardCanvas" width="1200" height="630"></canvas>
+          <button type="button" class="canvas-tap-overlay" id="pickImageBtn">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Pick Flyer</span>
+          </button>
+          <input type="file" id="imageFileInput" accept="image/*" />
+        </div>
+
+        <div class="canvas-controls">
+          <div class="section-header">
+            <span class="header-inline">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M3 15l5-5 4 4 5-5 4 4"></path>
+              </svg>
+              <span>Flyer Fit (1200x630)</span>
+            </span>
+          </div>
+          <div class="mode-row">
+            <button type="button" class="mode-btn active" data-fit="blur">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+              <span>Blur Fit</span>
+            </button>
+            <button type="button" class="mode-btn" data-fit="cover">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+              <span>Fill Crop</span>
+            </button>
+            <button type="button" class="mode-btn" data-fit="dark">
+              <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <rect x="7" y="7" width="10" height="10" rx="1"></rect>
+              </svg>
+              <span>Dark Fit</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- WhatsApp Destination & Card Details -->
+      <section class="edge-section">
+        <div class="field-group">
+          <label class="field-label" for="waUrlInput">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.49 3.53 1.35 5L2 22l5.13-1.33C8.55 21.51 10.22 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#25D366"/>
+              <path d="M16.6 14.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.5.1-.2.2-.6.7-.7.9-.1.1-.3.2-.5.1-1.3-.6-2.2-1.2-3.1-2.7-.2-.3.2-.3.6-1.1.1-.2 0-.3 0-.5-.1-.1-.5-1.3-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1.1 1.7-1.1 2.7 0 1.6 1.2 3.1 1.3 3.3.2.2 2.3 3.6 5.7 4.9 2.1.8 2.9.9 3.9.7.6-.1 1.3-.6 1.5-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#FFFFFF"/>
+            </svg>
+            <span>WhatsApp Group Invite Link</span>
+          </label>
+          <input
+            type="url"
+            id="waUrlInput"
+            class="text-input"
+            placeholder="https://chat.whatsapp.com/..."
+            value="https://chat.whatsapp.com/"
+            autocomplete="off"
+          />
+          <p class="field-hint">Tapping your Facebook card sends people straight here.</p>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cardTitleInput">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span>Bold Facebook Card Headline</span>
+          </label>
+          <input
+            type="text"
+            id="cardTitleInput"
+            class="text-input"
+            placeholder="Tap Here to Join Our WhatsApp Group"
+            value="Tap Here to Join Our WhatsApp Group"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cardDescInput">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="21" y1="6" x2="3" y2="6"></line>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+              <line x1="17" y1="18" x2="3" y2="18"></line>
+            </svg>
+            <span>Subtitle Under Headline</span>
+          </label>
+          <input
+            type="text"
+            id="cardDescInput"
+            class="text-input"
+            placeholder="Instant entry - Official WhatsApp Community"
+            value="Instant entry - Official WhatsApp Community"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="slugInput">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Clean Link Name</span>
+          </label>
+          <input
+            type="text"
+            id="slugInput"
+            class="text-input"
+            placeholder="Type your link name"
+            autocomplete="off"
+          />
+          <div class="slug-preview-box" id="liveUrlPreview">
+            https://yourdomain.com/
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fixed Full-Width Native Android Bottom Bar -->
+    <footer class="bottom-bar">
+      <button type="button" class="btn btn-outline" id="bottomPreviewBtn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <span>FB Preview</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="openPublishModalBtn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span>Create Link</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- FULL-PAGE MODAL 1: FACEBOOK MOBILE FEED PREVIEW -->
+  <section class="full-modal" id="previewModal" aria-hidden="true">
+    <header class="app-bar">
+      <div class="app-bar-left">
+        <button type="button" class="icon-btn" data-close="previewModal" aria-label="Back">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <span class="app-title">Facebook Feed Preview</span>
+      </div>
+    </header>
+
+    <div class="modal-body">
+      <article class="fb-feed-card">
+        <div class="fb-post-header">
+          <div class="fb-avatar">W</div>
+          <div class="fb-author-meta">
+            <span class="fb-author-name">Your Facebook Post</span>
+            <span class="fb-post-time">
+              <span>Just now</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#65676B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="fb-post-caption">
+          We are live! Tap the flyer card below to enter our WhatsApp group right away.
+        </div>
+
+        <a href="#preview" class="fb-link-card" id="fbSimulatedCard">
+          <img id="fbPreviewImg" class="fb-card-img" alt="Facebook Card Preview" />
+          <div class="fb-card-meta">
+            <span class="fb-card-domain" id="fbPreviewDomain">YOURDOMAIN.COM</span>
+            <span class="fb-card-title" id="fbPreviewTitle">Tap Here to Join Our WhatsApp Group</span>
+            <span class="fb-card-desc" id="fbPreviewDesc">Instant entry - Official WhatsApp Community</span>
+          </div>
+        </a>
+
+        <div class="fb-reactions-bar">
+          <span class="fb-action-item">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+            </svg>
+            <span>Like</span>
+          </span>
+          <span class="fb-action-item">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Comment</span>
+          </span>
+          <span class="fb-action-item">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Share</span>
+          </span>
+        </div>
+      </article>
+
+      <div class="edge-section">
+        <div class="section-header">
+          <span class="header-inline">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Zero-Link Caption Workflow</span>
+          </span>
+        </div>
+        <ul class="step-list">
+          <li class="step-item">
+            <span class="step-num">1</span>
+            <span>Paste your generated clean link into Facebook and wait 3 seconds for this clickable card to load.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">2</span>
+            <span>Delete the URL text from your caption box. The clickable flyer card stays locked in.</span>
+          </li>
+          <li class="step-item">
+            <span class="step-num">3</span>
+            <span>Write your clean caption and tap <strong>Post</strong>.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="bottom-bar">
+      <button type="button" class="btn btn-outline" data-close="previewModal">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Edit</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="previewToPublishBtn">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span>Create Link</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- FULL-PAGE MODAL 2: CLEAN LINK & FILE DOWNLOADS -->
+  <section class="full-modal" id="publishModal" aria-hidden="true">
+    <header class="app-bar">
+      <div class="app-bar-left">
+        <button type="button" class="icon-btn" data-close="publishModal" aria-label="Back">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <span class="app-title">Your Clean Link</span>
+      </div>
+    </header>
+
+    <div class="modal-body">
+      <div class="edge-section">
+        <div class="section-header">
+          <span class="header-inline">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Link to Paste on Facebook</span>
+          </span>
+        </div>
+        <div class="link-result-box" id="finalCleanUrlText"></div>
+        <button type="button" class="btn btn-primary" id="copyCleanUrlBtn">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Copy Clean Link</span>
+        </button>
+        <button type="button" class="btn btn-fb" id="shareToFbBtn">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+          <span>Share to Facebook</span>
+        </button>
+      </div>
+
+      <div class="edge-section">
+        <div class="section-header">
+          <span class="header-inline">
+            <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Your 2 Files</span>
+          </span>
+        </div>
+        <button type="button" class="btn btn-outline" id="downloadCardJpgBtn">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span id="dlJpgLabel">Download image</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="downloadRedirectHtmlBtn">
+          <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span id="dlHtmlLabel">Download page</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="bottom-bar single">
+      <button type="button" class="btn btn-outline" data-close="publishModal">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span>Back</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- Native Android Snackbar Toast -->
+  <div class="toast" id="toastBar" role="status" aria-live="polite">
+    <div class="toast-inner">
+      <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="16 10 11 15 8 12"></polyline>
+      </svg>
+      <span id="toastMsg">Ready</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
